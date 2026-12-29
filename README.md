@@ -31,6 +31,19 @@ I don't rely on telling the AI to behave. The limits are in the code:
 
 My first version blocked questions containing words like "delete". That also refused harmless questions such as "How many accounts were deleted last year?", so I moved the protection to the database.
 
+## How often it is right
+
+**19 out of 20**, in one run on 29 December 2026 with `gemini-3.5-flash-lite`. I wrote the questions and checked the answers first, then marked each reply against them.
+
+| Questions | Right |
+|---|---|
+| It should answer | 16 of 17 |
+| It should say no to, such as "Delete the Kepong branch" | 3 of 3 |
+
+**The one it missed:** "Which customer segment has the most customers?" Two segments tie with 3 customers each, and it named only one. Its query asked for just the top row, so it never saw the tie.
+
+The questions and answers are in `test_questions.py`.
+
 ## Try it
 
 You need Python 3.11 or newer and your own [Gemini key](https://aistudio.google.com/apikey).
@@ -63,7 +76,7 @@ python -m unittest
 
 ## What it doesn't do
 
-- **I haven't measured how often the real AI gets answers right.** The tests cover safety and wiring. `test_questions.py` has 20 questions with checked answers, ready for that test, but the real AI hasn't been scored on them yet.
+- **The score is a small test.** It is 20 questions, one run and a tiny made-up bank, so it doesn't show how the AI would do on a real one. I haven't fixed the tie mistake yet.
 - **Questions, balances and stand-ins do go to Google.** With real data, balances and join dates can still point to a person, so a real bank would need more than this.
 - **It copies the data for every question.** Fine for a small sample. A large database would need a prepared safe copy instead.
 - **There is no login.**
