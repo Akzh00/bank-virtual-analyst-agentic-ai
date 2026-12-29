@@ -63,7 +63,7 @@ python -m unittest
 
 ## What it doesn't do
 
-- **I haven't measured how often the real AI gets answers right.** The tests cover safety and wiring. The next step would be a list of questions with known answers.
+- **I haven't measured how often the real AI gets answers right.** The tests cover safety and wiring. `test_questions.py` has 20 questions with checked answers, ready for that test, but the real AI hasn't been scored on them yet.
 - **Questions, balances and stand-ins do go to Google.** With real data, balances and join dates can still point to a person, so a real bank would need more than this.
 - **It copies the data for every question.** Fine for a small sample. A large database would need a prepared safe copy instead.
 - **There is no login.**
@@ -75,3 +75,4 @@ python -m unittest
 | `app.py` | The chat page and the AI's instructions |
 | `bank.py` | The sample data and the safe copy |
 | `test_bank.py`, `test_app.py` | Tests |
+| `test_questions.py` | 20 questions with known answers, and a check that those answers are right |
