@@ -44,6 +44,10 @@ My first version blocked questions containing words like "delete". That also ref
 
 The questions and answers are in `test_questions.py`.
 
+## Experiment: one call at a time, or one script?
+
+AI assistants usually use tools one call at a time. I'm testing that against letting the AI write one short script that does all the calls. It is a separate test on a bigger made-up bank, and the app doesn't use it. See [`comparison/`](comparison/README.md).
+
 ## Try it
 
 You need Python 3.11 or newer and your own [Gemini key](https://aistudio.google.com/apikey).
@@ -89,3 +93,4 @@ python -m unittest
 | `bank.py` | The sample data and the safe copy |
 | `test_bank.py`, `test_app.py` | Tests |
 | `test_questions.py` | 20 questions with known answers, and a check that those answers are right |
+| `comparison/` | The experiment above, with its own README and tests |
