@@ -46,7 +46,7 @@ The questions and answers are in `test_questions.py`.
 
 ## Experiment: one call at a time, or one script?
 
-AI assistants usually use tools one call at a time. I'm testing that against letting the AI write one short script that does all the calls. It is a separate test on a bigger made-up bank, and the app doesn't use it. See [`comparison/`](comparison/README.md).
+AI assistants usually use tools one call at a time. I tested that against letting the AI write one short script that does all the calls. The script used 71% fewer tokens and got 60 of 60 answers right, against 56 of 60. It is a separate test on a bigger made-up bank, and the app doesn't use it. See [`comparison/`](comparison/README.md).
 
 ## Try it
 

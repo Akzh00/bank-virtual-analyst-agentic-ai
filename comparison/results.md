@@ -1,25 +1,28 @@
-Model: `gemini-3.5-flash-lite`. 40 answers, last one on 2026-12-31.
+Model: `gemini-3.5-flash-lite`. 120 answers, last one on 2026-12-31.
 
 Tokens, time, AI calls and lookups are the middle value (median) for one question.
 
 | Questions | Way | Right | Tokens | Seconds | AI calls | Lookups |
 |---|---|---|---|---|---|---|
-| easy | one at a time | 6 of 6 | 1,448 | 7.0 | 3 | 2 |
-| easy | one script | 6 of 6 | 1,184 | 7.9 | 2 | 2 |
-| medium | one at a time | 6 of 6 | 2,742 | 10.8 | 3 | 11 |
-| medium | one script | 6 of 6 | 1,031 | 8.0 | 2 | 11 |
-| hard | one at a time | 5 of 6 | 13,940 | 13.3 | 3 | 97 |
-| hard | one script | 6 of 6 | 1,020 | 7.2 | 2 | 97 |
-| no answer | one at a time | 2 of 2 | 1,137 | 10.3 | 2.5 | 1.5 |
-| no answer | one script | 2 of 2 | 5,180 | 12.7 | 5.5 | 3 |
-| all | one at a time | 19 of 20 | 2,536 | 11.0 | 3 | 9 |
-| all | one script | 20 of 20 | 1,118 | 8.5 | 2 | 9 |
+| easy | one at a time | 18 of 18 | 1,448 | 4.9 | 3 | 2 |
+| easy | one script | 18 of 18 | 1,169 | 2.3 | 2 | 2 |
+| medium | one at a time | 18 of 18 | 2,748 | 4.9 | 3 | 11 |
+| medium | one script | 18 of 18 | 1,031 | 3.9 | 2 | 11 |
+| hard | one at a time | 14 of 18 | 13,973 | 8.2 | 3 | 97 |
+| hard | one script | 18 of 18 | 1,060 | 3.4 | 2 | 97 |
+| no answer | one at a time | 6 of 6 | 1,471 | 5.1 | 3 | 2 |
+| no answer | one script | 6 of 6 | 4,452 | 8.3 | 5.5 | 3 |
+| all | one at a time | 56 of 60 | 2,538 | 5.7 | 3 | 9 |
+| all | one script | 60 of 60 | 1,152 | 3.9 | 2 | 9 |
 
 | Way | All tokens in | All tokens out | Right in each round |
 |---|---|---|---|
-| one at a time | 87,406 | 19,486 | 19 |
-| one script | 27,278 | 3,686 | 20 |
+| one at a time | 266,324 | 56,635 | 19, 19, 18 |
+| one script | 82,801 | 11,989 | 20, 20, 20 |
 
 **Wrong answers**
 
+- h1, one at a time, round 2: said `ANSWER: Georgetown; 146`, expected `Johor Bahru; 151`
+- h1, one at a time, round 3: said `ANSWER: Georgetown; 133`, expected `Johor Bahru; 151`
 - h4, one at a time, round 1: said `ANSWER: 11; 815`, expected `2; 742`
+- h4, one at a time, round 3: said `ANSWER: 3; 698`, expected `2; 742`

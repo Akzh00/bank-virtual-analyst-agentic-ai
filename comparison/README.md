@@ -8,7 +8,28 @@ I wanted to see what difference that makes, so I asked the same AI the same ques
 
 ## Results
 
-Not run yet.
+**One script used 71% fewer tokens and got every answer right.** This is 20 questions, asked 3 times each way, on 31 December 2026 with `gemini-3.5-flash-lite`.
+
+| | One at a time | One script |
+|---|---|---|
+| Right answers | 56 of 60 | 60 of 60 |
+| All tokens | 322,959 | 94,790 |
+| AI calls | 177 | 149 |
+
+The harder the question, the bigger the gap. These are the middle values (median) for one question:
+
+| Questions | One at a time | One script |
+|---|---|---|
+| Easy | 1,448 tokens | 1,169 tokens |
+| Medium | 2,748 tokens | 1,031 tokens |
+| Hard | 13,973 tokens | 1,060 tokens |
+| No answer | 1,471 tokens | 4,452 tokens |
+
+**Where one at a time went wrong:** all 4 mistakes were on two hard questions that need totals from 96 results. Once, the AI added up every branch correctly, showed that Johor Bahru had the most complaints with 151, and then answered Georgetown with 146.
+
+**Where one script did worse:** when the data didn't have the answer, it kept writing more scripts to look for it and used about 3 times the tokens.
+
+Every table and wrong answer is in [`results.md`](results.md), and every reply is in `answers.jsonl`.
 
 ## What is compared
 
@@ -55,4 +76,4 @@ The tests need no key or internet: `python -m unittest`
 - **The tools decide a lot.** `get_branch_month` gives one branch and one month. A tool that adds up a whole year would help the first way a lot, and is often the simpler fix.
 - **The app already does something close to this.** It lets the AI write one database query. This experiment is for tools that aren't a database.
 - It is one model, 20 questions and made-up data.
-- Token counts are what Google reports. Time depends on how busy the service is.
+- Token counts are what Google reports. Time depends on how busy the service is, so I wouldn't read much into it. The first 16 answers ran before I slowed the calls down to fit the free limit.
