@@ -134,6 +134,14 @@ class Asking(unittest.TestCase):
         self.assertEqual(out["ai_calls"], 1)
         self.assertLess(out["seconds"], 1)
 
+    def test_calls_are_spread_out_and_the_wait_is_not_counted(self):
+        ai = pretend_ai(reply(use("list_branches")), reply(use("list_branches")), reply(types.Part(text="ANSWER: 8")))
+        start = compare.time.monotonic()
+        with mock.patch.multiple(compare.Pace, gap=0.2, next_turn=0.0):
+            out = compare.ask(ai, "one at a time", "?", "number")
+        self.assertGreaterEqual(compare.time.monotonic() - start, 0.39)
+        self.assertLess(out["seconds"], 0.2)
+
     def test_a_bad_key_stops_at_once(self):
         with self.assertRaises(errors.APIError):
             compare.ask(pretend_ai(errors.APIError(400, {"error": {"message": "bad key"}})), "one script", "?", "number")

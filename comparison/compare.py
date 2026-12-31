@@ -8,6 +8,7 @@ import argparse
 import json
 import os
 import re
+import threading
 import time
 import tomllib
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -84,9 +85,26 @@ def run_tool(way, name, args, count):
         return {"error": f"Wrong inputs: {e}"}
 
 
+class Pace:
+    """Spreads AI calls out, because a free Gemini key allows only a few each minute."""
+    gap = 0.0  # seconds between calls
+    next_turn = 0.0
+    lock = threading.Lock()
+
+    @classmethod
+    def wait(cls):
+        with cls.lock:
+            now = time.monotonic()
+            turn = max(now, cls.next_turn)
+            cls.next_turn = turn + cls.gap
+        if turn > now:
+            time.sleep(turn - now)
+
+
 def call_ai(client, contents, config):
-    """One AI call and the seconds it took. Waiting because of a busy service is not counted."""
+    """One AI call and the seconds it took. Waiting for a turn or a busy service is not counted."""
     for wait in (5, 15, 30, 60, None):
+        Pace.wait()
         start = time.monotonic()
         try:
             reply = client.models.generate_content(model=MODEL, contents=contents, config=config)
@@ -215,7 +233,9 @@ def main():
     options.add_argument("--report", action="store_true", help="only rewrite results.md")
     options.add_argument("--rounds", type=int, default=3)
     options.add_argument("--workers", type=int, default=4, help="questions at the same time. Use 1 if Google says too many")
+    options.add_argument("--per-minute", type=int, default=12, help="most AI calls a minute. A free key allowed 15")
     options = options.parse_args()
+    Pace.gap = 60 / options.per_minute
     saved = HERE / "answers.jsonl"
     if options.report:
         rows = [r for r in map(json.loads, saved.read_text("utf-8").splitlines()) if r["model"] == MODEL]
